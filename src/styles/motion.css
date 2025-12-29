@@ -1,0 +1,26 @@
+/* =========================================================================
+   UNIFIED MOTION SYSTEM
+   Single premium easing, three duration levels
+   ========================================================================= */
+
+:root {
+    /* SINGLE PREMIUM EASING - Elastic, confident, engineered */
+    --motion-ease: cubic-bezier(0.34, 1.35, 0.64, 1);
+
+    /* THREE DURATION LEVELS */
+    --motion-fast: 200ms;
+    /* Quick interactions, hover states */
+    --motion-medium: 350ms;
+    /* Standard transitions, UI changes */
+    --motion-slow: 500ms;
+    /* Page loads, major state changes */
+}
+
+/* =========================================================================
+   MOTION PHILOSOPHY
+   
+   - Text: Depth-based motion only (translateZ + rotate)
+   - Containers: Translate + fade (NO scale)
+   - Page transitions: Directional vertical (NO zoom)
+   - All animations use --motion-ease for cohesion
+   ========================================================================= */

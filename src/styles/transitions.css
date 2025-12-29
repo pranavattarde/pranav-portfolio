@@ -1,0 +1,187 @@
+/* =========================================================================
+   GLOBAL PAGE TRANSITION SYSTEM
+   Spatial, engineered transitions with 3D depth
+   ========================================================================= */
+
+/* Enable 3D context on main container */
+main {
+    transform-style: preserve-3d;
+    perspective: 1500px;
+}
+
+/* =========================================================================
+   LANDING ANIMATIONS (First Load Only)
+   Premium, sequenced system activation
+   ========================================================================= */
+
+/* Hero name - depth resolve, settles into position */
+.home-page.landing-hero .hero h1 {
+    animation: heroDepthResolve var(--motion-slow) var(--motion-ease) forwards;
+}
+
+@keyframes heroDepthResolve {
+    from {
+        transform: translateZ(-10px) translateY(8px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateZ(0) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Supporting text - fades in after hero */
+.home-page.landing-hero .hero p,
+.home-page.landing-hero .hero-intro {
+    opacity: 0;
+    animation: supportingTextAppear var(--motion-medium) var(--motion-ease) 300ms forwards;
+}
+
+@keyframes supportingTextAppear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Decision grid - system becomes interactive last */
+.home-page.landing-hero .decision-section {
+    opacity: 0;
+    animation: systemActivate var(--motion-slow) var(--motion-ease) 600ms forwards;
+}
+
+@keyframes systemActivate {
+    from {
+        opacity: 0;
+        transform: translateY(6px) translateZ(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(10px);
+    }
+}
+
+/* Navigation and cursor appear with delay */
+.landing-nav,
+.landing-cursor {
+    opacity: 0;
+    animation: delayedAppear var(--motion-fast) var(--motion-ease) 400ms forwards;
+}
+
+@keyframes delayedAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================================================
+   PAGE ROUTE TRANSITIONS - Spatial Continuity
+   Machine panels shifting in 3D space
+   ========================================================================= */
+
+/* Exiting page recedes backward and down */
+.page-exiting {
+    animation: pageExit var(--motion-medium) var(--motion-ease) forwards;
+    pointer-events: none;
+}
+
+@keyframes pageExit {
+    to {
+        transform: translateZ(-30px) translateY(20px);
+        opacity: 0;
+    }
+}
+
+/* Entering page advances forward and up from below */
+.page-entering {
+    animation: pageEnter var(--motion-slow) var(--motion-ease) 150ms forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        transform: translateZ(-30px) translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateZ(0) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Idle state - no transition */
+.page-idle {
+    opacity: 1;
+    transform: translateZ(0);
+}
+
+/* =========================================================================
+   SCROLL-AWARE DEPTH (Per-Page Character)
+   ========================================================================= */
+
+/* Work page - mechanical, precise */
+.work-page.scroll-aware {
+    transition: transform var(--motion-fast) linear;
+}
+
+/* About page - fluid, organic */
+.about-page.scroll-aware {
+    transition: transform var(--motion-medium) var(--motion-ease);
+}
+
+/* Contact page - responsive */
+.contact-page.scroll-aware {
+    transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+/* =========================================================================
+   ACCESSIBILITY
+   ========================================================================= */
+
+/* Disable all transitions for reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page.landing-hero .hero h1,
+    .home-page.landing-hero .hero p,
+    .home-page.landing-hero .hero-intro,
+    .home-page.landing-hero .decision-section,
+    .landing-nav,
+    .landing-cursor,
+    .page-exiting,
+    .page-entering,
+    .scroll-aware {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .page-exiting,
+    .page-entering {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* =========================================================================
+   PERFORMANCE HINTS
+   ========================================================================= */
+
+/* GPU acceleration hints for transition elements */
+.landing-hero,
+.page-exiting,
+.page-entering {
+    will-change: transform, opacity;
+}
+
+/* Clear will-change after animations complete */
+.page-idle {
+    will-change: auto;
+}

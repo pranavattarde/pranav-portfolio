@@ -1,0 +1,141 @@
+/* Experience Page Styles */
+
+.experience-page {
+    position: relative;
+    min-height: 100vh;
+}
+
+.experience-page h1 {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+}
+
+.experience-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.experience-intro {
+    text-align: center;
+    opacity: 0.8;
+    margin-bottom: 4rem;
+}
+
+/* Scene Canvas */
+.scene-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+.scene-canvas.fading {
+    opacity: 0;
+}
+
+/* Exit Button */
+.exit-experience {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 100;
+    padding: 0.75rem 1.5rem;
+    background: rgba(195, 152, 241, 0.1);
+    border: 1px solid rgba(195, 152, 241, 0.3);
+    color: #C398F1;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.exit-experience:hover {
+    background: rgba(195, 152, 241, 0.2);
+    border-color: #C398F1;
+    transform: translateY(-2px);
+}
+
+/* Fallback UI */
+.experience-fallback {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.experience-fallback h2 {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.experience-fallback p {
+    opacity: 0.7;
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+.fallback-link {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: rgba(195, 152, 241, 0.1);
+    border: 1px solid rgba(195, 152, 241, 0.3);
+    color: #C398F1;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.fallback-link:hover {
+    background: rgba(195, 152, 241, 0.2);
+    border-color: #C398F1;
+    transform: translateY(-2px);
+}
+
+/* Scene wrapper */
+.experience-scene-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Instructions overlay */
+.experience-instructions {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.experience-instructions p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.experience-instructions kbd {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: rgba(195, 152, 241, 0.2);
+    border: 1px solid rgba(195, 152, 241, 0.3);
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #C398F1;
+}

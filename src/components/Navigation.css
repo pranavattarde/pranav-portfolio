@@ -1,0 +1,340 @@
+/* =========================================================================
+   3D SYSTEM CONTROL NAVIGATION
+   High-end performance interface with real depth
+   ========================================================================= */
+
+.system-navigation {
+    position: fixed;
+    top: 50%;
+    left: 2rem;
+    transform: translateY(-50%) translateZ(0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 1000;
+    perspective: 1000px;
+    pointer-events: none;
+}
+
+.system-navigation>* {
+    pointer-events: auto;
+}
+
+/* Glassmorphism backdrop */
+.system-navigation::before {
+    content: "";
+    position: absolute;
+    top: -1.5rem;
+    left: -1.5rem;
+    right: -1.5rem;
+    bottom: -1.5rem;
+    background: rgba(17, 17, 17, 0.3);
+    backdrop-filter: blur(16px) saturate(180%);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: -1;
+    opacity: 0.9;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================================================
+   SYSTEM CORE - 3D Intelligence Node
+   ========================================================================= */
+
+.system-core {
+    width: 48px;
+    height: 48px;
+    position: relative;
+    background: linear-gradient(135deg, rgba(126, 179, 179, 0.12), rgba(126, 179, 179, 0.06));
+    border: 2px solid rgba(126, 179, 179, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transform-style: preserve-3d;
+    transform: translateZ(20px);
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        0 8px 16px rgba(0, 0, 0, 0.15),
+        0 16px 32px rgba(0, 0, 0, 0.1),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.3),
+        inset 0 2px 6px rgba(255, 255, 255, 0.1);
+    transition: all 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+
+/* Inner core indicator - pulsing ring */
+.core-indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    opacity: 0.6;
+    box-shadow:
+        0 0 8px rgba(126, 179, 179, 0.4),
+        inset 0 0 4px rgba(126, 179, 179, 0.3);
+    animation: corePulse 3s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+        box-shadow: 0 0 4px rgba(126, 179, 179, 0.3);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.1);
+        box-shadow: 0 0 12px rgba(126, 179, 179, 0.6);
+    }
+}
+
+/* Active state - system engaged */
+.system-core.active {
+    border-color: var(--accent-color);
+    background: linear-gradient(135deg, rgba(126, 179, 179, 0.2), rgba(126, 179, 179, 0.1));
+    box-shadow:
+        0 6px 12px rgba(126, 179, 179, 0.3),
+        0 12px 24px rgba(0, 0, 0, 0.2),
+        0 24px 48px rgba(0, 0, 0, 0.15),
+        inset 0 0 16px rgba(126, 179, 179, 0.15);
+}
+
+.system-core.active .core-indicator {
+    opacity: 1;
+    border-color: var(--accent-color);
+}
+
+/* Strong hover depth */
+.system-core:hover {
+    transform: translateZ(40px) scale(1.1);
+    border-color: var(--accent-color);
+    box-shadow:
+        0 12px 24px rgba(126, 179, 179, 0.4),
+        0 24px 48px rgba(0, 0, 0, 0.3),
+        0 48px 96px rgba(0, 0, 0, 0.2),
+        inset 0 -4px 12px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(126, 179, 179, 0.2);
+}
+
+.system-core:hover .core-indicator {
+    opacity: 1;
+    animation-duration: 1.5s;
+}
+
+/* Focus state */
+.system-core:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+/* =========================================================================
+   NAVIGATION MODES - 3D System Segments
+   ========================================================================= */
+
+.nav-modes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    align-items: center;
+}
+
+.nav-mode {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.7;
+    text-decoration: none;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: translateZ(10px);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.1),
+        inset 0 -1px 3px rgba(0, 0, 0, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 0.08);
+    transition: all 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Locked/Engaged active state */
+.nav-mode.nav-mode--active {
+    background: linear-gradient(135deg, rgba(126, 179, 179, 0.15), rgba(126, 179, 179, 0.08));
+    border-color: rgba(126, 179, 179, 0.5);
+    color: var(--heading-color);
+    opacity: 1;
+    transform: translateZ(25px);
+    box-shadow:
+        0 6px 12px rgba(126, 179, 179, 0.3),
+        0 12px 24px rgba(0, 0, 0, 0.2),
+        0 24px 48px rgba(0, 0, 0, 0.1),
+        inset 0 0 12px rgba(126, 179, 179, 0.15),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Strong hover depth with magnetic response */
+.nav-mode:hover {
+    opacity: 1;
+    color: var(--text-color);
+    transform:
+        translateZ(30px) translateX(calc((var(--cursor-x-percent, 0.5) - 0.5) * 8px)) translateY(calc((var(--cursor-y-percent, 0.5) - 0.5) * 8px)) scale(1.05);
+    box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.3),
+        0 16px 32px rgba(0, 0, 0, 0.2),
+        0 32px 64px rgba(0, 0, 0, 0.15),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 4px rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Focus state */
+.nav-mode:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* =========================================================================
+   SYSTEM CONTROLS
+   ========================================================================= */
+
+.system-controls {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+/* =========================================================================
+   RESPONSIVE
+   ========================================================================= */
+
+@media (max-width: 768px) {
+    .system-navigation {
+        top: auto;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%) translateZ(0);
+        flex-direction: row;
+        perspective: 800px;
+    }
+
+    .system-navigation::before {
+        top: -1rem;
+        bottom: -1rem;
+        left: -1.5rem;
+        right: -1.5rem;
+    }
+
+    .nav-modes {
+        flex-direction: row;
+    }
+
+    .system-core,
+    .nav-mode {
+        width: 40px;
+        height: 40px;
+        font-size: 0.55rem;
+    }
+
+    .core-indicator {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Reduced Z-depths for mobile */
+    .system-core {
+        transform: translateZ(15px);
+    }
+
+    .system-core:hover {
+        transform: translateZ(25px) scale(1.08);
+    }
+
+    .nav-mode {
+        transform: translateZ(8px);
+    }
+
+    .nav-mode.nav-mode--active {
+        transform: translateZ(18px);
+    }
+
+    .nav-mode:hover {
+        transform:
+            translateZ(20px) translateX(calc((var(--cursor-x-percent, 0.5) - 0.5) * 4px)) translateY(calc((var(--cursor-y-percent, 0.5) - 0.5) * 4px)) scale(1.05);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .system-core,
+    .nav-mode {
+        width: 36px;
+        height: 36px;
+        font-size: 0.5rem;
+    }
+
+    .core-indicator {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* =========================================================================
+   ACCESSIBILITY & PERFORMANCE
+   ========================================================================= */
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .system-core,
+    .nav-mode {
+        transition: opacity 200ms, color 200ms;
+        transform: translateZ(0) !important;
+    }
+
+    .system-core:hover,
+    .nav-mode:hover {
+        transform: translateZ(0) !important;
+    }
+
+    .core-indicator {
+        animation: none;
+    }
+}
+
+/* Dark theme adjustments */
+[data-theme="light"] .system-navigation::before {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .system-core {
+    background: linear-gradient(135deg, rgba(74, 138, 138, 0.12), rgba(74, 138, 138, 0.06));
+    border-color: rgba(74, 138, 138, 0.3);
+}
+
+[data-theme="light"] .nav-mode {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.02));
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .nav-mode.nav-mode--active {
+    background: linear-gradient(135deg, rgba(74, 138, 138, 0.15), rgba(74, 138, 138, 0.08));
+    border-color: rgba(74, 138, 138, 0.4);
+}

@@ -1,0 +1,13 @@
+/* =========================================================================
+   ACCESSIBILITY & PERFORMANCE
+   ========================================================================= */
+
+/* Reduce motion - disable 3D transforms */
+@media (prefers-reduced-motion: reduce) {
+
+    .narrative-section,
+    .thought-group {
+        transform: translateX(0) translateZ(0) !important;
+        transition: none !important;
+    }
+}

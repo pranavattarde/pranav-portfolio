@@ -1,0 +1,176 @@
+/* =========================================================================
+   SYSTEM COMPLETION FOOTER
+   ========================================================================= */
+
+.system-footer {
+    margin-top: 1rem;
+    padding: 2rem 0 3rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Completion signal - horizontal rule with center dot */
+.footer-signal {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 400px;
+    opacity: 0.3;
+}
+
+.signal-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            var(--border-color),
+            transparent);
+}
+
+.completion-mark {
+    font-size: 0.5rem;
+    color: var(--accent-color);
+    opacity: 0.8;
+    animation: completionPulse 3s ease-in-out infinite;
+}
+
+@keyframes completionPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Identity section - strong typography */
+.footer-identity {
+    text-align: center;
+}
+
+.identity-mark {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--heading-color);
+    margin-bottom: 0.5rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.copyright-mark {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--text-color);
+    opacity: 0.6;
+    margin-bottom: 0.5rem;
+}
+
+.system-timestamp {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.4;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Baseline indicator - system shutdown/completion marker */
+.footer-baseline {
+    width: 100%;
+    max-width: 200px;
+    height: 2px;
+    position: relative;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.baseline-indicator {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            var(--accent-color),
+            transparent);
+    animation: baselineSweep 4s ease-in-out infinite;
+}
+
+@keyframes baselineSweep {
+
+    0%,
+    100% {
+        width: 0%;
+        opacity: 0;
+    }
+
+    50% {
+        width: 100%;
+        opacity: 0.6;
+    }
+}
+
+/* =========================================================================
+   LIGHT THEME - Purple Accent #C398F1
+   ========================================================================= */
+
+[data-theme="light"] .completion-mark {
+    color: #C398F1;
+}
+
+[data-theme="light"] .baseline-indicator {
+    background: linear-gradient(90deg,
+            transparent,
+            #C398F1,
+            transparent);
+}
+
+[data-theme="light"] .footer-signal {
+    opacity: 0.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .system-footer {
+        margin-top: 1rem;
+        padding: 2rem 0 2.5rem;
+    }
+
+    .footer-signal {
+        max-width: 300px;
+    }
+
+    .identity-mark,
+    .copyright-mark {
+        font-size: 0.65rem;
+    }
+
+    .system-timestamp {
+        font-size: 0.6rem;
+    }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .completion-mark,
+    .baseline-indicator {
+        animation: none;
+    }
+
+    .completion-mark {
+        opacity: 0.8;
+    }
+
+    .baseline-indicator {
+        width: 100%;
+        opacity: 0.4;
+    }
+}

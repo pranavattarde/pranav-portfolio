@@ -1,0 +1,144 @@
+.contact-page h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.contact-intro {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    opacity: 0.65;
+    max-width: 50ch;
+    margin-bottom: 3.5rem;
+    margin-top: 0.5rem;
+}
+
+.contact-list {
+    margin-top: 0;
+}
+
+.contact-option {
+    margin-bottom: 1.5rem;
+}
+
+/* Contact links: minimal, text-like */
+.contact-link {
+    background: none;
+    border: none;
+    padding: 0.4rem 0;
+    cursor: pointer;
+    text-align: left;
+    color: var(--heading-color);
+    text-decoration: none;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    opacity: 0.65;
+    transition: opacity 0.2s ease;
+    display: inline-block;
+}
+
+.contact-link:hover {
+    opacity: 1;
+}
+
+/* Context toggle button - looks like other links but is interactive */
+.context-toggle {
+    width: auto;
+}
+
+.context-toggle.active {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+/* Context interface: secondary, calm presence */
+.context-interface {
+    margin-top: 3rem;
+    margin-left: 1.5rem;
+    max-width: 60ch;
+}
+
+.context-field {
+    margin-bottom: 2.5rem;
+}
+
+.context-field label {
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    opacity: 0.55;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+}
+
+.context-field textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: none;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+.context-field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--border-color);
+    opacity: 1;
+}
+
+/* Action button: minimal, text-like, accent only */
+.context-action {
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0;
+    padding: 0;
+    margin-top: 1rem;
+    opacity: 0.85;
+}
+
+.context-action:hover {
+    opacity: 1;
+}
+/* =========================================================================
+   PROXIMITY FIELD EFFECTS - CONTACT PAGE
+   ========================================================================= */
+
+/* Contact options - Stronger magnetic pull */
+.contact-option {
+    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-option:hover {
+    transform: translateX(calc((var(--cursor-x-percent, 0.5) - 0.5) * 8px))
+               translateY(-2px);
+}
+
+/* Contact links - Direction-aware glow */
+.contact-link {
+    transition: text-shadow 200ms ease-out,
+                transform 200ms ease-out;
+}
+
+.contact-link:hover {
+    text-shadow: 0 0 16px rgba(126, 179, 179, 0.4);
+    transform: scale(1.02);
+}

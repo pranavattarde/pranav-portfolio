@@ -1,0 +1,127 @@
+/* =========================================================================
+   SIGNATURE 3D SPATIAL TEXT HOVER SYSTEM
+   Premium depth-based inertial interactions
+   ========================================================================= */
+
+/* Enable 3D context for text elements */
+h1,
+h2,
+h3,
+.control-prompt,
+.project-title {
+    transform-style: preserve-3d;
+    perspective: 1200px;
+    transition: transform 450ms cubic-bezier(0.34, 1.35, 0.64, 1),
+        text-shadow 450ms cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+/* =========================================================================
+   HERO NAME - Maximum presence and depth
+   ========================================================================= */
+
+.home-page .hero h1 {
+    text-shadow: none;
+    /* No shadow by default */
+}
+
+.home-page .hero h1:hover {
+    transform:
+        translateZ(6px) rotateX(calc((var(--cursor-y-percent, 0.5) - 0.5) * -3deg)) rotateY(calc((var(--cursor-x-percent, 0.5) - 0.5) * 3deg));
+    text-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.18),
+        0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================================
+   SECTION HEADINGS - Refined depth response
+   ========================================================================= */
+
+h2 {
+    text-shadow: none;
+}
+
+h2:hover {
+    transform:
+        translateZ(2px) rotateX(calc((var(--cursor-y-percent, 0.5) - 0.5) * -1.5deg)) rotateY(calc((var(--cursor-x-percent, 0.5) - 0.5) * 1.5deg));
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.12),
+        0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+h3 {
+    text-shadow: none;
+}
+
+h3:hover {
+    transform:
+        translateZ(4px) rotateX(calc((var(--cursor-y-percent, 0.5) - 0.5) * -2deg)) rotateY(calc((var(--cursor-x-percent, 0.5) - 0.5) * 2deg));
+    text-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.15),
+        0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================================
+   DECISION PROMPTS - Interactive depth with crisp shadow
+   ========================================================================= */
+
+.control-prompt {
+    text-shadow: none;
+}
+
+.control-prompt:hover {
+    transform:
+        translateZ(4px) rotateX(calc((var(--cursor-y-percent, 0.5) - 0.5) * -2.5deg)) rotateY(calc((var(--cursor-x-percent, 0.5) - 0.5) * 2.5deg));
+    text-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.16),
+        0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================================
+   PROJECT TITLES - Confident spatial presence
+   ========================================================================= */
+
+.project-title {
+    text-shadow: none;
+}
+
+.project-title:hover {
+    transform:
+        translateZ(5px) rotateX(calc((var(--cursor-y-percent, 0.5) - 0.5) * -2deg)) rotateY(calc((var(--cursor-x-percent, 0.5) - 0.5) * 2deg));
+    text-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.17),
+        0 2px 5px rgba(0, 0, 0, 0.11);
+}
+
+/* =========================================================================
+   PERFORMANCE & ACCESSIBILITY
+   ========================================================================= */
+
+/* GPU acceleration */
+h1:hover,
+h2:hover,
+h3:hover,
+.control-prompt:hover,
+.project-title:hover {
+    will-change: transform, text-shadow;
+}
+
+/* Remove motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    h1,
+    h2,
+    h3,
+    .control-prompt,
+    .project-title {
+        transition: none !important;
+    }
+
+    h1:hover,
+    h2:hover,
+    h3:hover,
+    .control-prompt:hover,
+    .project-title:hover {
+        transform: none !important;
+        text-shadow: none !important;
+    }
+}

@@ -1,0 +1,47 @@
+/* =========================================================================
+   HOME SCENE - 3D Scroll Perception (Fixed Camera, Rising Content)
+   ========================================================================= */
+
+/*
+  CONCEPT:
+  - home-scene = Fixed viewport (camera position)
+  - scene-layer = Content that moves (rises toward viewer on scroll)
+  - Body scroll drives scene-layer transform
+*/
+
+/* Fixed viewport - Camera stays here */
+.home-scene {
+    position: relative;
+    width: 100%;
+    /* Natural height - no artificial scroll space */
+    /* Perspective applied here for consistent 3D space */
+    perspective: 1200px;
+    perspective-origin: 50% 30%;
+}
+
+/* Content layer - Moves on scroll (Y↑ + Z→) */
+.scene-layer {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+    /* Transform applied via JS (translateY + translateZ) */
+    /* Pointer events pass through - interactivity preserved */
+    pointer-events: auto;
+}
+
+/* Ensure all interactive elements remain clickable */
+.scene-layer * {
+    pointer-events: auto;
+}
+
+/* Hero section positioning within scene */
+.home-scene .hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}

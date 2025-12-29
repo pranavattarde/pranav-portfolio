@@ -1,0 +1,64 @@
+/* =========================================================================
+   ROTATING ROLE LINE - F1-Style Letter System
+   ========================================================================= */
+
+.rotating-role-line {
+    display: inline-block;
+    min-height: 1.5em;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.role-text {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--identity-color);
+    letter-spacing: 0.03em;
+    transform-style: preserve-3d;
+}
+
+/* Letter-by-letter F1-style 3D entry */
+.role-letter {
+    display: inline-block;
+    transform-style: preserve-3d;
+    animation: letter-calibrate 200ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes letter-calibrate {
+    from {
+        transform: translateZ(25px) translateY(-3px);
+        opacity: 0;
+        filter: blur(2px);
+    }
+
+    to {
+        transform: translateZ(0) translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Preserve space width */
+.role-letter:empty::before {
+    content: '\00A0';
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .role-letter {
+        animation: letter-calibrate-reduced 200ms ease-out both;
+    }
+
+    @keyframes letter-calibrate-reduced {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+}

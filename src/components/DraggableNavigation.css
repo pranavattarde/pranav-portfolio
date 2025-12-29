@@ -1,0 +1,471 @@
+/* =========================================================================
+   DRAGGABLE 3D NAVIGATION MODULE
+   Premium control fob with glassmorphism
+   ========================================================================= */
+
+.draggable-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    z-index: 9999;
+
+    /* Glassmorphism */
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+
+    /* 3D depth */
+    transform-style: preserve-3d;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 16px 64px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+
+    /* Smooth transitions when not dragging */
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 300ms ease-out;
+
+    width: 80px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Dragging state - nav stays at current edge */
+.draggable-nav.dragging {
+    transition: none;
+    box-shadow:
+        0 16px 64px rgba(0, 0, 0, 0.5),
+        0 32px 128px rgba(0, 0, 0, 0.3);
+}
+
+/* Intent indicator - subtle glow when targeting an edge */
+.draggable-nav.dragging[data-target-edge="left"],
+.draggable-nav.dragging[data-target-edge="right"],
+.draggable-nav.dragging[data-target-edge="top"],
+.draggable-nav.dragging[data-target-edge="bottom"] {
+    box-shadow:
+        0 0 40px rgba(126, 179, 179, 0.6),
+        0 16px 64px rgba(0, 0, 0, 0.5),
+        0 32px 128px rgba(0, 0, 0, 0.3);
+}
+
+/* Snapped state - smooth spring animation to edge */
+.draggable-nav.snapped {
+    transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =========================================================================
+   DRAG GRIP ZONE - Visual indicator for dragging
+   ========================================================================= */
+
+.drag-grip {
+    width: 100%;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.drag-grip:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.drag-grip:active {
+    cursor: grabbing;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.grip-dots {
+    width: 32px;
+    height: 4px;
+    background: repeating-linear-gradient(90deg,
+            rgba(255, 255, 255, 0.2) 0px,
+            rgba(255, 255, 255, 0.2) 3px,
+            transparent 3px,
+            transparent 6px);
+    border-radius: 2px;
+    opacity: 0.3;
+    transition: opacity var(--duration-fast),
+        transform var(--duration-fast);
+}
+
+.drag-grip:hover .grip-dots {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+
+.drag-grip:active .grip-dots {
+    transform: scale(0.95);
+}
+
+/* Horizontal orientation - grip on left side */
+.draggable-nav[data-orientation="horizontal"] .drag-grip {
+    width: 32px;
+    height: 100%;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 0;
+    margin-right: 8px;
+}
+
+.draggable-nav[data-orientation="horizontal"] .grip-dots {
+    width: 4px;
+    height: 32px;
+    background: repeating-linear-gradient(180deg,
+            rgba(255, 255, 255, 0.2) 0px,
+            rgba(255, 255, 255, 0.2) 3px,
+            transparent 3px,
+            transparent 6px);
+}
+
+/* =========================================================================
+   ORIENTATION - Vertical (left/right) vs Horizontal (top)
+   ========================================================================= */
+
+/* Vertical orientation - sides */
+.draggable-nav[data-orientation="vertical"] {
+    flex-direction: column;
+    width: 80px;
+}
+
+/* Horizontal orientation - top */
+.draggable-nav[data-orientation="horizontal"] {
+    flex-direction: row;
+    width: auto;
+    height: 60px;
+    padding: 10px 16px;
+}
+
+/* Adjust positioning transforms based on edge - ALL USE CENTER-CENTER */
+.draggable-nav[data-edge="left"].snapped {
+    transform-origin: center center;
+}
+
+.draggable-nav[data-edge="right"].snapped {
+    transform-origin: center center;
+}
+
+.draggable-nav[data-edge="top"].snapped {
+    transform-origin: center center;
+}
+
+.draggable-nav[data-edge="bottom"].snapped {
+    transform-origin: center center;
+}
+
+/* =========================================================================
+   SYSTEM CORE - Central Home Button (Distinct & Premium)
+   ========================================================================= */
+
+.system-core {
+    width: 56px;
+    height: 56px;
+    background: radial-gradient(circle,
+            rgba(126, 179, 179, 0.25),
+            rgba(126, 179, 179, 0.05));
+    border: 2px solid rgba(126, 179, 179, 0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+
+    /* DEEPER 3D DEPTH */
+    transform: translateZ(15px);
+    box-shadow:
+        0 6px 20px rgba(126, 179, 179, 0.4),
+        inset 0 0 25px rgba(126, 179, 179, 0.15);
+
+    /* Spacing from control zones */
+    margin-bottom: 12px;
+
+    transition: transform var(--duration-fast),
+        box-shadow var(--duration-fast),
+        background var(--duration-fast);
+    text-decoration: none;
+    overflow: hidden;
+    /* Contain inner animations */
+}
+
+/* Ripple animation around core */
+.system-core::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(126, 179, 179, 0.15);
+    animation: coreRipple 3s ease-out infinite;
+    z-index: -1;
+}
+
+@keyframes coreRipple {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* HOVER STATE */
+.system-core:hover {
+    transform: translateZ(20px) scale(1.05);
+    box-shadow:
+        0 8px 25px rgba(126, 179, 179, 0.5),
+        inset 0 0 30px rgba(126, 179, 179, 0.2);
+}
+
+/* ACTIVE STATE */
+.system-core:active {
+    transform: translateZ(18px) scale(0.98);
+}
+
+/* Hover - rotate inner pulse for premium feel */
+.system-core:hover .core-pulse {
+    animation: corePulseRotate 2s ease-in-out infinite;
+}
+
+.system-core.active {
+    border-color: var(--accent-color);
+    box-shadow:
+        0 8px 28px rgba(126, 179, 179, 0.7),
+        inset 0 0 40px rgba(126, 179, 179, 0.3);
+}
+
+/* Inner pulse - deliberate and premium */
+.core-pulse {
+    width: 24px;
+    height: 24px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    opacity: 0.9;
+    box-shadow:
+        0 0 20px var(--accent-color),
+        inset 0 0 10px rgba(255, 255, 255, 0.3);
+    animation: corePulse 2s ease-in-out infinite;
+    position: relative;
+}
+
+/* Subtle inner gradient for depth */
+.core-pulse::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent);
+    border-radius: 50%;
+}
+
+/* Standard pulse animation */
+@keyframes corePulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Hover pulse with subtle rotation - deliberate, premium */
+@keyframes corePulseRotate {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(180deg);
+    }
+}
+
+/* =========================================================================
+   CONTROL ZONES - Navigation Sections
+   ========================================================================= */
+
+.control-zone {
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.7;
+    text-decoration: none;
+    transform: translateZ(5px);
+    transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.control-zone span {
+    position: relative;
+    z-index: 1;
+}
+
+.control-zone:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateZ(15px) scale(1.05);
+    border-color: rgba(126, 179, 179, 0.4);
+    opacity: 1;
+    color: var(--text-color);
+}
+
+.control-zone.active {
+    background: rgba(126, 179, 179, 0.15);
+    border-color: var(--accent-color);
+    color: var(--heading-color);
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(126, 179, 179, 0.3);
+}
+
+/* Divider */
+.nav-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
+    margin: 4px 0;
+}
+
+/* =========================================================================
+   LIGHT THEME - Purple Accent (#C398F1)
+   ========================================================================= */
+
+[data-theme="light"] .system-core {
+    background: radial-gradient(circle,
+            rgba(195, 152, 241, 0.25),
+            rgba(195, 152, 241, 0.05));
+    border-color: rgba(195, 152, 241, 0.6);
+    box-shadow:
+        0 6px 20px rgba(195, 152, 241, 0.4),
+        inset 0 0 25px rgba(195, 152, 241, 0.15);
+}
+
+[data-theme="light"] .system-core::before {
+    background: rgba(195, 152, 241, 0.15);
+}
+
+[data-theme="light"] .system-core:hover {
+    border-color: #C398F1;
+    box-shadow:
+        0 10px 30px rgba(195, 152, 241, 0.6),
+        inset 0 0 35px rgba(195, 152, 241, 0.25);
+}
+
+[data-theme="light"] .system-core.active {
+    border-color: #C398F1;
+    background: radial-gradient(circle,
+            rgba(195, 152, 241, 0.35),
+            rgba(195, 152, 241, 0.1));
+    box-shadow:
+        0 8px 28px rgba(195, 152, 241, 0.7),
+        inset 0 0 40px rgba(195, 152, 241, 0.3);
+}
+
+[data-theme="light"] .core-pulse {
+    background: #C398F1;
+    box-shadow: 0 0 16px #C398F1;
+}
+
+[data-theme="light"] .control-zone:hover {
+    border-color: rgba(195, 152, 241, 0.4);
+}
+
+[data-theme="light"] .control-zone.active {
+    background: rgba(195, 152, 241, 0.15);
+    border-color: #C398F1;
+    box-shadow: 0 0 20px rgba(195, 152, 241, 0.3);
+}
+
+[data-theme="light"] .draggable-nav {
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.5),
+            rgba(255, 255, 255, 0.3));
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================================
+   ACCESSIBILITY & PERFORMANCE
+   ========================================================================= */
+
+/* Focus states */
+.system-core:focus-visible,
+.control-zone:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .draggable-nav {
+        transition: none !important;
+    }
+
+    .core-pulse {
+        animation: none;
+    }
+
+    .system-core,
+    .control-zone {
+        transition: opacity 200ms, color 200ms;
+        transform: translateZ(0) !important;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .draggable-nav {
+        width: 64px;
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .system-core,
+    .control-zone {
+        width: 44px;
+        height: 44px;
+        font-size: 0.55rem;
+    }
+
+    .core-pulse {
+        width: 16px;
+        height: 16px;
+    }
+}

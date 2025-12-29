@@ -1,0 +1,13 @@
+/* =========================================================================
+   PAGE LAYOUT ADJUSTMENTS FOR FIXED NAVIGATION
+   ========================================================================= */
+
+.page {
+    padding-top: 6rem !important;
+    /* Increased from 4.5rem to accommodate fixed nav */
+}
+
+.home-page .hero {
+    padding-top: 0 !important;
+    /* hero already has good spacing */
+}

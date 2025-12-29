@@ -1,0 +1,67 @@
+/* =========================================================================
+   GLOBAL PROXIMITY RESPONSE - Subtle Spatial Awareness
+   ========================================================================= */
+
+/*
+  CONCEPT:
+  - Uses cursor position CSS variables from ProximityField
+  - Applies micro 3D tilt/depth to interactive elements
+  - Feels engineered and subconscious, not decorative
+  - Consistent across ALL pages
+*/
+
+/* Navigation items - micro tilt on proximity */
+.nav-link,
+.draggable-nav a,
+nav a {
+    transform-style: preserve-3d;
+    transition: transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.nav-link:hover,
+.draggable-nav a:hover,
+nav a:hover {
+    /* Subtle 3D tilt based on cursor position within element */
+    transform:
+        rotateX(calc((var(--cursor-y-percent, 0.5) - 0.5) * -1deg)) rotateY(calc((var(--cursor-x-percent, 0.5) - 0.5) * 1deg)) translateZ(2px);
+}
+
+/* Decision/control elements - micro depth response */
+.control-toggle,
+.decision-card,
+button:not(.unstyled) {
+    transform-style: preserve-3d;
+    transition: transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.control-toggle:hover,
+.decision-card:hover,
+button:not(.unstyled):hover {
+    /* Very subtle forward depth + micro tilt */
+    transform:
+        rotateX(calc((var(--cursor-y-percent, 0.5) - 0.5) * -0.5deg)) rotateY(calc((var(--cursor-x-percent, 0.5) - 0.5) * 0.5deg)) translateZ(3px);
+}
+
+/* Ensure pointer events not affected */
+.nav-link,
+.draggable-nav a,
+nav a,
+.control-toggle,
+.decision-card,
+button:not(.unstyled) {
+    pointer-events: auto;
+}
+
+/* Accessibility: Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .nav-link,
+    .draggable-nav a,
+    nav a,
+    .control-toggle,
+    .decision-card,
+    button:not(.unstyled) {
+        transform: none !important;
+        transition: none;
+    }
+}

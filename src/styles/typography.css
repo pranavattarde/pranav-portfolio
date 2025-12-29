@@ -1,0 +1,95 @@
+/* =========================================================================
+   TYPOGRAPHY REFINEMENTS - Structure over Content
+   ========================================================================= */
+
+/* Refined heading hierarchy */
+h1 {
+    font-size: 4.5rem !important;
+    font-weight: 750 !important;
+    margin-bottom: 1rem !important;
+    letter-spacing: -0.04em !important;
+    line-height: 0.95 !important;
+    transform-style: preserve-3d;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+}
+
+/* h1 hover removed - see typography-3d.css for signature 3D spatial system */
+
+h2 {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    margin-top: 0 !important;
+    margin-bottom: 3rem !important;
+    color: var(--text-muted) !important;
+    opacity: 0.45 !important;
+}
+
+h3 {
+    font-size: 1.5rem !important;
+    font-weight: 650 !important;
+    margin-bottom: 1rem !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.3 !important;
+    transform-style: preserve-3d;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+}
+
+/* h3 hover removed - see typography-3d.css for signature 3D spatial system */
+
+/* Body text - remove floating, create embedment */
+body {
+    line-height: 1.65 !important;
+}
+
+p {
+    margin: 0 0 1.5rem !important;
+    line-height: 1.65 !important;
+    max-width: none !important;
+}
+
+/* Contextual widths for asymmetry */
+.hero-intro p {
+    max-width: 52ch;
+    margin-left: 0.25rem;
+    transform-style: preserve-3d;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+}
+
+/* Body text hover removed - 3D system applies only to headings and decision prompts */
+
+article p {
+    max-width: 58ch;
+    margin-left: 0.5rem;
+}
+
+/* Header tagline - more structural */
+header p {
+    font-size: 0.75rem !important;
+    font-weight: 550 !important;
+    letter-spacing: 0.03em !important;
+    opacity: 0.65 !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* Spacing rhythm adjustments */
+.hero {
+    margin-bottom: 5.5rem !important;
+    padding-top: 0 !important;
+}
+
+.hero-intro {
+    margin-top: 2rem !important;
+}
+
+.decision-section h2 {
+    margin-bottom: 2rem !important;
+}
+
+/* Tighter list spacing */
+li {
+    line-height: 1.6 !important;
+}

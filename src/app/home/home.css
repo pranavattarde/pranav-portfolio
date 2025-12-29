@@ -1,0 +1,333 @@
+/* =========================================================================
+   HOME PAGE - CONTROL INTERFACE
+   ========================================================================= */
+
+/* Home page specific layout */
+.home-page {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    /* Perspective removed - was breaking click layers */
+}
+
+/* Hero name - simple, clearly visible */
+.home-page .hero h1 {
+    color: var(--heading-color);
+    cursor: default;
+    transform-style: preserve-3d;
+    perspective: 1200px;
+    transition: transform 180ms cubic-bezier(0.25, 0.1, 0.25, 1),
+        text-shadow 180ms cubic-bezier(0.25, 0.1, 0.25, 1),
+        filter 180ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Premium 3D hover effect with theme-aware engineered glow */
+.home-page .hero h1.is-hovered {
+    /* 3D depth responding to cursor position - subtle and precise */
+    transform:
+        translateZ(12px) rotateX(calc((var(--cursor-y, 0.5) - 0.5) * -4deg)) rotateY(calc((var(--cursor-x, 0.5) - 0.5) * 4deg));
+
+    /* Engineered multi-layer 3D glow - theme-aware colors */
+    text-shadow:
+        /* Primary depth shadow */
+        calc((var(--cursor-x, 0.5) - 0.5) * 6px) calc((var(--cursor-y, 0.5) - 0.5) * 6px) 12px rgba(0, 0, 0, 0.3),
+
+        /* Mid-range soft shadow */
+        calc((var(--cursor-x, 0.5) - 0.5) * 3px) calc((var(--cursor-y, 0.5) - 0.5) * 3px) 6px rgba(0, 0, 0, 0.2),
+
+        /* Subtle highlight (opposite side) */
+        calc((var(--cursor-x, 0.5) - 0.5) * -2px) calc((var(--cursor-y, 0.5) - 0.5) * -2px) 4px rgba(255, 255, 255, 0.08),
+
+        /* Theme-aware glow layer 1 - tight (using accent color) */
+        0 0 8px color-mix(in srgb, var(--accent-color) 15%, transparent),
+
+        /* Theme-aware glow layer 2 - diffused */
+        0 0 20px color-mix(in srgb, var(--accent-color) 8%, transparent);
+
+    /* Subtle brightness lift for premium feel */
+    filter: brightness(1.03);
+}
+
+/* Ensure hover events work on entire h1, not individual letters */
+.home-page .hero h1 .split-letter {
+    pointer-events: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+/* Disable global split-text hover effects on hero name - maximum specificity */
+.home-page .hero h1 .split-text:hover .split-letter,
+.home-page .hero h1.is-hovered .split-letter,
+.home-page .hero h1:hover .split-letter,
+.home-page .hero h1>.split-text>.split-letter {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+}
+
+/* Hero section - 100vh flexbox container for centering */
+.home-page .hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+    margin-bottom: 0;
+    /* No gap between hero and intro */
+    padding: 0;
+}
+
+/* Hero content wrapper - perfectly centered with optical correction */
+.home-page .hero-content {
+    text-align: center;
+    transform: translate(2vw, -12vh);
+    transform-style: preserve-3d;
+    /* Upward and rightward adjustment for true visual centering */
+}
+
+/* Landing animation - 3D calibration (F1 dashboard aligning) */
+.home-page .hero-content.landing {
+    animation: hero-calibrate 1200ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes hero-calibrate {
+    from {
+        transform: translate(2vw, -12vh) translateZ(-40px) translateY(20px) rotateX(2deg);
+        opacity: 0;
+        filter: blur(1px);
+    }
+
+    to {
+        transform: translate(2vw, -12vh) translateZ(0) translateY(0) rotateX(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Hero name - increased size for prominence */
+.home-page .hero h1 {
+    font-size: 5.625rem !important;
+    /* 25% increase from base 4.5rem */
+}
+
+/* Role line container - positioned below name */
+.home-page .hero-content>div {
+    margin-top: 1rem;
+}
+
+/* Subtitle under hero name */
+.home-page .hero-content p {
+    opacity: 0.6;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+}
+
+/* Intro line - directly below rotating roles, will fade on scroll */
+.home-page .hero-intro {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2rem;
+    /* Directly below hero content */
+    margin-bottom: 2rem;
+    /* Reduced spacing */
+    text-align: left;
+    transform: translateX(1.5vw);
+    /* Subtle right offset for intentional asymmetry */
+    opacity: 0.75;
+    /* Quieter presence than hero name */
+    transition: opacity 0.3s ease;
+    /* Smooth fade */
+}
+
+/* Landing animation for intro section */
+.home-page .hero-intro.landing {
+    animation: intro-calibrate 1200ms cubic-bezier(0.22, 0.61, 0.36, 1) 200ms both;
+}
+
+@keyframes intro-calibrate {
+    from {
+        transform: translateX(1.5vw) translateZ(-30px) translateY(15px);
+        opacity: 0;
+        filter: blur(1px);
+    }
+
+    to {
+        transform: translateX(1.5vw) translateZ(0) translateY(0);
+        opacity: 0.75;
+        filter: blur(0);
+    }
+}
+
+.home-page .decision-section {
+    margin-top: -2rem;
+    /* Reduced from 0 for tighter vertical rhythm */
+    margin-bottom: 4rem;
+    /* NO transform-style here - breaks interactivity */
+}
+
+.home-page .decision-section h2 {
+    margin-bottom: 3rem;
+}
+
+/* Control Interface - Cinematic vertical stack */
+.control-interface {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 3rem;
+    background: transparent;
+}
+
+/* Control Toggle - Text-only, no boxes */
+.control-toggle {
+    position: relative;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: none;
+    user-select: none;
+    pointer-events: auto;
+}
+
+/* System Identifier - Minimal metadata */
+.control-id {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    opacity: 0.35;
+    text-transform: uppercase;
+    transition: opacity var(--motion-fast) var(--motion-ease);
+    pointer-events: none;
+}
+
+/* Control Prompt Text - Gets 3D depth from typography-3d.css */
+.control-prompt {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-color);
+    letter-spacing: -0.01em;
+    opacity: 0.85;
+    transition: opacity var(--motion-fast) var(--motion-ease);
+    pointer-events: none;
+}
+
+/* Directional Line - Animates left to right on hover */
+.decision-line {
+    height: 1px;
+    width: 0%;
+    background: var(--text-muted);
+    opacity: 0;
+    margin-top: 0.75rem;
+    transition: width var(--motion-medium) var(--motion-ease),
+        opacity var(--motion-medium) var(--motion-ease),
+        background var(--motion-fast) var(--motion-ease);
+}
+
+/* Hover State - 3D depth + line animation */
+.control-toggle:hover .control-id {
+    opacity: 0.55;
+}
+
+.control-toggle:hover .control-prompt {
+    opacity: 1;
+}
+
+.control-toggle:hover .decision-line {
+    width: 100%;
+    opacity: 0.6;
+}
+
+/* Active State - Persistent elevated line with semantic color */
+.control-toggle.active .control-id {
+    opacity: 0.7;
+}
+
+.control-toggle.active .control-prompt {
+    color: var(--heading-color);
+    opacity: 1;
+}
+
+.control-toggle.active .decision-line {
+    width: 100%;
+    opacity: 1;
+    background: var(--accent-color);
+}
+
+/* Semantic color accents for active state line */
+.control-toggle.active[data-semantic="intelligence"] .decision-line {
+    background: var(--color-intelligence);
+}
+
+.control-toggle.active[data-semantic="intelligence"] .control-id {
+    color: var(--color-intelligence);
+}
+
+.control-toggle.active[data-semantic="architecture"] .decision-line {
+    background: var(--color-architecture);
+}
+
+.control-toggle.active[data-semantic="architecture"] .control-id {
+    color: var(--color-architecture);
+}
+
+.control-toggle.active[data-semantic="control"] .decision-line {
+    background: var(--color-control);
+}
+
+.control-toggle.active[data-semantic="control"] .control-id {
+    color: var(--color-control);
+}
+
+.control-toggle.active[data-semantic="execution"] .decision-line {
+    background: var(--color-execution);
+}
+
+.control-toggle.active[data-semantic="execution"] .control-id {
+    color: var(--color-execution);
+}
+
+/* Focus state for accessibility */
+.control-toggle:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Responsive Layout - No changes needed, already vertical */
+@media (max-width: 768px) {
+    .control-interface {
+        gap: 2.5rem;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+
+    .home-page .hero,
+    .home-page .hero-intro {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .control-toggle {
+        transition: none;
+    }
+
+    .control-id,
+    .control-prompt {
+        transition: none;
+    }
+}

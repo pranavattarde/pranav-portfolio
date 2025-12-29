@@ -1,0 +1,119 @@
+/* =========================================================================
+   SYSTEM SURFACE LAYER - Global visual foundation
+   ========================================================================= */
+
+/* System Surface CSS Variables */
+:root {
+    --surface-scroll-offset: 0px;
+}
+
+/* Primary surface layer - Subtle texture and depth */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+
+    /* Layered texture approach: noise + grid + schematic lines */
+    background-image:
+        /* Faint noise texture */
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.008) 2px,
+            rgba(255, 255, 255, 0.008) 4px),
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.008) 2px,
+            rgba(255, 255, 255, 0.008) 4px),
+        /* Very subtle radial gradient from cursor position */
+        radial-gradient(circle at calc(var(--cursor-x-percent, 0.5) * 100%) calc(var(--cursor-y-percent, 0.5) * 100%),
+            rgba(126, 179, 179, 0.015) 0%,
+            transparent 40%);
+
+    /* Cursor-driven parallax shift */
+    transform:
+        translateX(calc((var(--cursor-x-percent, 0.5) - 0.5) * 8px)) translateY(calc((var(--cursor-y-percent, 0.5) - 0.5) * 8px + var(--surface-scroll-offset, 0px)));
+
+    transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+}
+
+/* Secondary accent layer - Schematic lines */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+
+    /* Sparse schematic grid - very low contrast */
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 80px,
+            rgba(126, 179, 179, 0.012) 80px,
+            rgba(126, 179, 179, 0.012) 81px),
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 80px,
+            rgba(126, 179, 179, 0.012) 80px,
+            rgba(126, 179, 179, 0.012) 81px);
+
+    /* Opposite parallax direction for depth */
+    transform:
+        translateX(calc((var(--cursor-x-percent, 0.5) - 0.5) * -4px)) translateY(calc((var(--cursor-y-percent, 0.5) - 0.5) * -4px + var(--surface-scroll-offset, 0px) * 0.5));
+
+    transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+}
+
+/* Light theme adjustments */
+[data-theme="light"] body::before {
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.008) 2px,
+            rgba(0, 0, 0, 0.008) 4px),
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.008) 2px,
+            rgba(0, 0, 0, 0.008) 4px),
+        radial-gradient(circle at calc(var(--cursor-x-percent, 0.5) * 100%) calc(var(--cursor-y-percent, 0.5) * 100%),
+            rgba(74, 138, 138, 0.015) 0%,
+            transparent 40%);
+}
+
+[data-theme="light"] body::after {
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 80px,
+            rgba(74, 138, 138, 0.012) 80px,
+            rgba(74, 138, 138, 0.012) 81px),
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 80px,
+            rgba(74, 138, 138, 0.012) 80px,
+            rgba(74, 138, 138, 0.012) 81px);
+}
+
+/* Disable motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    body::before,
+    body::after {
+        transform: none !important;
+        transition: none !important;
+    }
+}
