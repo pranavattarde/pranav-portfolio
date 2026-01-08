@@ -1,0 +1,53 @@
+/* =========================================================================
+   DEVICE-SPECIFIC STYLES
+   ========================================================================= */
+
+/*
+  Device capability attributes set by DeviceProvider:
+  - [data-touch="true|false"]
+  - [data-mobile="true|false"] - <= 767px
+  - [data-tablet="true|false"] - 768px - 1023px
+  - [data-desktop="true|false"] - >= 1024px
+  - [data-device-type="mobile|tablet|desktop"]
+*/
+
+/* Example: Disable hover effects on touch devices */
+body[data-touch="true"] .hover-only {
+    pointer-events: none;
+}
+
+/* Example: Different cursor on touch vs mouse */
+body[data-touch="false"] {
+    cursor: default;
+}
+
+/* Example: Hide custom cursor on touch devices */
+body[data-touch="true"] .telemetry-cursor {
+    display: none !important;
+}
+
+/* Example: Larger touch targets on mobile */
+body[data-mobile="true"] button,
+body[data-mobile="true"] a {
+    min-height: 44px;
+    /* iOS recommended minimum */
+    min-width: 44px;
+}
+
+/* Example: Conditional navigation layout */
+body[data-mobile="true"] .draggable-nav {
+    /* Mobile-specific navigation styles */
+}
+
+body[data-tablet="true"] .draggable-nav {
+    /* Tablet-specific navigation styles */
+}
+
+body[data-desktop="true"] .draggable-nav {
+    /* Desktop-specific navigation styles */
+}
+
+/* Example: Disable 3D transforms on mobile for performance */
+body[data-mobile="true"] {
+    /* Can disable perspective, transforms, etc. */
+}

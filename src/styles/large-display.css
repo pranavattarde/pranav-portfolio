@@ -1,0 +1,345 @@
+/* =========================================================================
+   LARGE DISPLAY OPTIMIZATION
+   ========================================================================= 
+   
+   Optimizes layout for 2K, 4K, and ultra-wide displays.
+   Prevents content from becoming too wide and maintains visual balance.
+*/
+
+/* =========================================================================
+   CONTENT MAX-WIDTH CONSTRAINTS
+   ========================================================================= */
+
+/* Global content container - prevent excessive width */
+.page {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Text content - optimal reading width */
+.page p,
+.page li,
+.page blockquote {
+    max-width: 75ch;
+}
+
+/* Hero section - constrained for visual impact */
+.hero,
+.hero-content {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Decision section - prevent stretching */
+.decision-section {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Project grids - cap at 3 columns maximum */
+@media (min-width: 1400px) {
+
+    .projects-grid,
+    .project-list {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* =========================================================================
+   LARGE DESKTOP (1440px+)
+   ========================================================================= */
+
+@media (min-width: 1440px) {
+
+    /* Increase outer padding to prevent edge-hugging */
+    .page {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+
+    /* Hero - more breathing room */
+    .hero {
+        padding: 6rem 4rem;
+    }
+
+    /* Decision section - better spacing */
+    .decision-section {
+        padding: 4rem 3rem;
+    }
+
+    /* Control interface - 2 columns max, with gaps */
+    .control-interface {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Project cards - comfortable spacing */
+    .projects-grid,
+    .project-list {
+        gap: 3rem;
+    }
+}
+
+/* =========================================================================
+   ULTRA-WIDE (1920px+)
+   ========================================================================= */
+
+@media (min-width: 1920px) {
+
+    /* Increase padding further */
+    .page {
+        padding-left: 6rem;
+        padding-right: 6rem;
+    }
+
+    /* Hero content - keep centered, don't let it float */
+    .hero {
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* All sections - constrained width */
+    section {
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Decision panel - don't let it stretch */
+    .decision-panel {
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Typography - cap at comfortable size */
+    h1 {
+        font-size: min(4.5rem, 5vw) !important;
+    }
+
+    h3 {
+        font-size: min(1.5rem, 2vw) !important;
+    }
+}
+
+/* =========================================================================
+   4K DISPLAYS (2560px+)
+   ========================================================================= */
+
+@media (min-width: 2560px) {
+
+    /* Maximum padding to frame content */
+    .page {
+        padding-left: 8rem;
+        padding-right: 8rem;
+    }
+
+    /* All content - strict max width */
+    .page,
+    .hero,
+    section,
+    main {
+        max-width: 1800px;
+    }
+
+    /* Navigation stays edge-positioned, not centered */
+    .draggable-nav {
+        /* Navigation should stay at viewport edges, not content edges */
+        position: fixed;
+    }
+
+    /* Footer - max width */
+    footer {
+        max-width: 1800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* =========================================================================
+   ULTRA-ULTRA-WIDE (3440px+) - e.g., 21:9 monitors
+   ========================================================================= */
+
+@media (min-width: 3440px) {
+
+    /* Extreme constraint - prevent ridiculous stretching */
+    .page,
+    main,
+    section {
+        max-width: 2000px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Content padding - frame it beautifully */
+    .page {
+        padding-left: 10rem;
+        padding-right: 10rem;
+    }
+
+    /* Hero - keep it focused */
+    .hero {
+        max-width: 1600px;
+    }
+
+    /* Typography - absolutely no larger */
+    h1 {
+        font-size: 4.5rem !important;
+    }
+
+    body,
+    p {
+        font-size: 1.125rem;
+    }
+}
+
+/* =========================================================================
+   VERTICAL CENTERING ON LARGE DISPLAYS
+   ========================================================================= */
+
+@media (min-width: 1440px) {
+
+    /* Hero - ensure vertical centering even with more space */
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .hero-content {
+        /* Maintain centering on large screens */
+        transform: translate(0, -5vh);
+    }
+}
+
+/* =========================================================================
+   GRID & FLEXBOX IMPROVEMENTS
+   ========================================================================= */
+
+/* Prevent grids from creating too many columns */
+@media (min-width: 1600px) {
+
+    .projects-grid,
+    .project-list {
+        /* Cap at 3 columns, no matter how wide */
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        max-width: 1600px;
+    }
+}
+
+/* Control interface - never more than 2 columns */
+.control-interface {
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 1920px) {
+    .control-interface {
+        grid-template-columns: repeat(2, 1fr);
+        /* Fixed 2 columns on ultra-wide */
+    }
+}
+
+/* =========================================================================
+   SPACING SCALE FOR LARGE DISPLAYS
+   ========================================================================= */
+
+@media (min-width: 1920px) {
+
+    /* Increase vertical rhythm */
+    section {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    /* Larger gaps between sections */
+    section+section {
+        margin-top: 4rem;
+    }
+
+    /* Decision section spacing */
+    .decision-section h2 {
+        margin-bottom: 3rem;
+    }
+
+    /* Project cards - more space */
+    .project-card,
+    .project-item {
+        padding: 2.5rem;
+    }
+}
+
+/* =========================================================================
+   PREVENT COMMON ULTRA-WIDE ISSUES
+   ========================================================================= */
+
+/* Images - don't let them get absurdly large */
+@media (min-width: 1920px) {
+    img {
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    /* Inline images - keep in context */
+    p img,
+    li img {
+        max-width: 100%;
+        display: inline;
+        margin: 0;
+    }
+}
+
+/* Tables - max width */
+@media (min-width: 1920px) {
+    table {
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Code blocks - max width */
+@media (min-width: 1920px) {
+
+    pre,
+    code {
+        max-width: 1200px;
+    }
+}
+
+/* =========================================================================
+   VISUAL ANCHORING ON LARGE DISPLAYS
+   ========================================================================= */
+
+/* Add subtle framing on ultra-wide */
+@media (min-width: 2560px) {
+    body {
+        background: linear-gradient(to right,
+                transparent 0%,
+                transparent 10%,
+                var(--surface-0) 10%,
+                var(--surface-0) 90%,
+                transparent 90%,
+                transparent 100%);
+    }
+
+    /* Keep actual content in the center band */
+    main {
+        background: var(--surface-0);
+    }
+}

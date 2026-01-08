@@ -1,0 +1,203 @@
+/* =========================================================================
+   TOUCH INTERACTION FALLBACKS
+   ========================================================================= 
+   
+   Ensures touch users never miss information hidden behind hover states.
+   Replaces hover feedback with active/pressed states.
+*/
+
+/* =========================================================================
+   GLOBAL PRINCIPLE: Make hover content visible on touch devices
+   ========================================================================= */
+
+/* All hover-revealed content should be visible on touch devices */
+body[data-touch="true"] [data-hover-reveal],
+body[data-touch="true"] .hover-reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+/* =========================================================================
+   INTERACTIVE ELEMENT FEEDBACK
+   ========================================================================= */
+
+/* Buttons - Replace hover with active state */
+body[data-touch="true"] button:active,
+body[data-touch="true"] a:active,
+body[data-touch="true"] [role="button"]:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+/* Links - Visual feedback on tap */
+body[data-touch="true"] a:active {
+    opacity: 0.7;
+}
+
+/* =========================================================================
+   SPECIFIC COMPONENT FALLBACKS
+   ========================================================================= */
+
+/* Decision cards - Show all content always on touch */
+body[data-touch="true"] .decision-card .decision-description,
+body[data-touch="true"] .decision-item .decision-description {
+    opacity: 0.8 !important;
+    max-height: none !important;
+}
+
+body[data-touch="true"] .decision-card:active,
+body[data-touch="true"] .decision-item:active {
+    transform: scale(0.98);
+}
+
+/* Project cards - Show metadata always */
+body[data-touch="true"] .project-card .project-meta,
+body[data-touch="true"] .project-item .project-meta {
+    opacity: 1 !important;
+}
+
+body[data-touch="true"] .project-card:active,
+body[data-touch="true"] .project-item:active {
+    transform: scale(0.98);
+}
+
+/* Navigation items - Active feedback */
+body[data-touch="true"] .control-zone:active {
+    transform: translateZ(10px) scale(0.95) !important;
+}
+
+/* =========================================================================
+   3D TRANSFORM SIMPLIFICATION ON TOUCH
+   ========================================================================= */
+
+/* Reduce 3D complexity on touch devices for performance */
+body[data-touch="true"] .proximity-3d,
+body[data-touch="true"] [data-proximity-3d] {
+    transform: none !important;
+}
+
+/* Keep only essential transforms */
+body[data-touch="true"] .proximity-3d:active,
+body[data-touch="true"] [data-proximity-3d]:active {
+    transform: scale(0.97) !important;
+}
+
+/* =========================================================================
+   TOOLTIP BEHAVIOR ON TOUCH
+   ========================================================================= */
+
+/* Tooltips should be visible on touch, not hidden behind hover */
+body[data-touch="true"] [data-tooltip]::after,
+body[data-touch="true"] [aria-label]::after {
+    /* Don't create hover-only tooltips on touch devices */
+    content: none !important;
+}
+
+/* If tooltips are needed, show them inline instead */
+body[data-touch="true"] [data-tooltip-touch],
+body[data-touch="true"] .tooltip-touch {
+    display: inline-block;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-left: 0.5rem;
+}
+
+/* =========================================================================
+   FORM CONTROLS
+   ========================================================================= */
+
+/* Larger touch targets for form controls */
+body[data-touch="true"] input[type="text"],
+body[data-touch="true"] input[type="email"],
+body[data-touch="true"] input[type="password"],
+body[data-touch="true"] textarea,
+body[data-touch="true"] select {
+    min-height: 44px;
+    font-size: 16px;
+    /* Prevents iOS zoom on focus */
+}
+
+/* Active state for form inputs */
+body[data-touch="true"] input:active,
+body[data-touch="true"] textarea:active,
+body[data-touch="true"] select:active {
+    transform: scale(1.01);
+}
+
+/* =========================================================================
+   CARDS & SURFACES
+   ========================================================================= */
+
+/* Cards - Show content always, provide tap feedback */
+body[data-touch="true"] .card,
+body[data-touch="true"] .surface {
+    /* Remove hover-only effects */
+    transform: none !important;
+}
+
+body[data-touch="true"] .card:active,
+body[data-touch="true"] .surface:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+}
+
+/* =========================================================================
+   UTILITY CLASSES
+   ========================================================================= */
+
+/* Class to hide elements ONLY on touch devices */
+.touch-hidden {
+    display: block;
+}
+
+body[data-touch="true"] .touch-hidden {
+    display: none !important;
+}
+
+/* Class to show elements ONLY on touch devices */
+.touch-only {
+    display: none;
+}
+
+body[data-touch="true"] .touch-only {
+    display: block !important;
+}
+
+/* =========================================================================
+   PERFORMANCE - Disable expensive effects on touch
+   ========================================================================= */
+
+/* Disable backdrop filters on touch for performance */
+body[data-touch="true"] .glassmorphism,
+body[data-touch="true"] [data-glassmorphism] {
+    backdrop-filter: none !important;
+    background: var(--surface-1) !important;
+}
+
+/* Simplify shadows on touch */
+body[data-touch="true"] .premium-shadow,
+body[data-touch="true"] [data-premium-shadow] {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* =========================================================================
+   ACCESSIBILITY
+   ========================================================================= */
+
+/* Ensure focus is visible on touch devices */
+body[data-touch="true"] *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Remove hover underlines on links for touch */
+body[data-touch="true"] a:hover {
+    text-decoration: none;
+}
+
+/* But show underline on active/pressed */
+body[data-touch="true"] a:active {
+    text-decoration: underline;
+}

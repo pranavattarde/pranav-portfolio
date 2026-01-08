@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useEffect, lazy, Suspense } from "react";
-import DraggableNavigation from "./components/DraggableNavigation.jsx";
+import DeviceProvider from "./components/DeviceProvider.jsx";
+import NavigationController from "./components/NavigationController.jsx";
 import Footer from "./components/Footer.jsx";
 import CustomCursor from "./components/CustomCursor.jsx";
 import ProximityField from "./components/ProximityField.jsx";
@@ -39,46 +40,47 @@ export default function App() {
   }, []);
 
   return (
-    <Router>
-      <TransitionProvider>
-        <JourneyProvider>
-          <LandingAnimator>
-            <div className="app-container">
-              <DraggableNavigation />
-              <ProximityField />
-              <SystemSurface />
-              <CustomCursor />
-            </div>
-          </LandingAnimator>
-          <main>
-            <Routes>
-              <Route path="/" element={<PageWrapper pageName="home"><Home /></PageWrapper>} />
-              <Route path="/work" element={<PageWrapper pageName="work"><Work /></PageWrapper>} />
-              <Route path="/work/:slug" element={<PageWrapper pageName="work"><ProjectDetail /></PageWrapper>} />
-              <Route path="/about" element={<PageWrapper pageName="about"><About /></PageWrapper>} />
-              <Route path="/contact" element={<PageWrapper pageName="contact"><Contact /></PageWrapper>} />
+    <DeviceProvider>
+      <Router>
+        <TransitionProvider>
+          <JourneyProvider>
+            <LandingAnimator>
+              <div className="app-container">
+                <NavigationController />
+                <ProximityField />
+                <SystemSurface />
+                <CustomCursor />
+              </div>
+            </LandingAnimator>
+            <main>
+              <Routes>
+                <Route path="/" element={<PageWrapper pageName="home"><Home /></PageWrapper>} />
+                <Route path="/work" element={<PageWrapper pageName="work"><Work /></PageWrapper>} />
+                <Route path="/work/:slug" element={<PageWrapper pageName="work"><ProjectDetail /></PageWrapper>} />
+                <Route path="/about" element={<PageWrapper pageName="about"><About /></PageWrapper>} />
+                <Route path="/contact" element={<PageWrapper pageName="contact"><Contact /></PageWrapper>} />
 
-              {/* ========================================
-                  3D EXPERIENCE ROUTE (DISABLED)
-                  ========================================
-                  To enable: Uncomment the import above AND the route below
-                  ======================================== */}
-              {/* <Route 
-                path="/experience" 
-                element={
-                  <Suspense fallback={<div className="page">Loading...</div>}>
-                    <PageWrapper pageName="experience">
-                      <Experience />
-                    </PageWrapper>
-                  </Suspense>
-                } 
-              /> */}
-            </Routes>
-          </main>
-          <Footer />
-        </JourneyProvider>
-      </TransitionProvider>
-    </Router>
+                {/* ========================================
+                    3D EXPERIENCE ROUTE (DISABLED)
+                    ========================================
+                    To enable: Uncomment the import above AND the route below
+                    ======================================== */}
+                {/* <Route 
+                  path="/experience" 
+                  element={
+                    <Suspense fallback={<div className="page">Loading...</div>}>
+                      <PageWrapper pageName="experience">
+                        <Experience />
+                      </PageWrapper>
+                    </Suspense>
+                  } 
+                /> */}
+              </Routes>
+            </main>
+            <Footer />
+          </JourneyProvider>
+        </TransitionProvider>
+      </Router>
+    </DeviceProvider>
   );
 }
-

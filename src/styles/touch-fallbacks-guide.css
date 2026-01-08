@@ -1,0 +1,186 @@
+/* =========================================================================
+   TOUCH FALLBACK IMPLEMENTATION GUIDE
+   ========================================================================= */
+
+/*
+  This document explains how to use touch fallbacks in your components.
+  The goal: Touch users never miss information hidden behind hover states.
+*/
+
+/* =========================================================================
+   1. MARKING HOVER-REVEALED CONTENT
+   ========================================================================= */
+
+/*
+  If you have content that appears on hover, mark it with data-hover-reveal
+  or the .hover-reveal class. On touch devices, it will always be visible.
+
+  Example - Before (hover-only):
+  <div class="card">
+    <h3>Title</h3>
+    <p class="description">Hidden until hover</p>
+  </div>
+
+  .card .description {
+    opacity: 0;
+  }
+  .card:hover .description {
+    opacity: 1;
+  }
+
+  Example - After (touch-friendly):
+  <div class="card">
+    <h3>Title</h3>
+    <p class="description hover-reveal">Always visible on touch</p>
+  </div>
+
+  .card .description {
+    opacity: 0;
+  }
+  .card:hover .description {
+    opacity: 1;
+  }
+  /* touch-fallbacks.css automatically handles the rest */
+*/
+/* =========================================================================
+   2. PROVIDING ACTIVE STATE FEEDBACK
+   ========================================================================= */
+
+/*
+  Replace hover feedback with :active states for touch users.
+
+  Example - Button with hover and touch feedback:
+
+  .my-button {
+    transform: scale(1);
+    opacity: 1;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  /* Desktop hover */
+.my-button:hover {
+    transform: scale(1.05);
+}
+
+/* Touch active - automatically handled by touch-fallbacks.css */
+/* But you can add custom active states: */
+body[data-touch="true"] .my-button:active {
+    transform: scale(0.95);
+    opacity: 0.9;
+}
+
+*/
+/* =========================================================================
+   3. CONDITIONAL DISPLAY WITH UTILITY CLASSES
+   ========================================================================= */
+
+/*
+  .touch-hidden - Show only on desktop (hide on touch)
+  .touch-only - Show only on touch (hide on desktop)
+
+  Example:
+  <div class="hover-tooltip touch-hidden">
+    Only visible on desktop
+  </div>
+
+  <div class="tap-instructions touch-only">
+    Tap to select (only visible on touch devices)
+  </div>
+*/
+
+/* =========================================================================
+   4. FORM INPUTS
+   ========================================================================= */
+
+/*
+  Form inputs automatically get:
+  - Minimum 44px height on touch devices
+  - 16px font size to prevent iOS zoom
+  - Slight scale on active state
+
+  No additional code needed!
+*/
+
+/* =========================================================================
+   5. PERFORMANCE OPTIMIZATIONS
+   ========================================================================= */
+
+/*
+  On touch devices, expensive effects are automatically simplified:
+  - Glassmorphism/backdrop-filter removed
+  - Complex 3D transforms simplified
+  - Premium shadows reduced
+
+  To add custom performance optimizations:
+
+  body[data-touch="true"] .expensive-effect {
+    backdrop-filter: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  }
+*/
+
+/* =========================================================================
+   6. DECISION CARDS / INTERACTIVE ELEMENTS
+   ========================================================================= */
+
+/*
+  The system automatically handles:
+  - .decision-card - Shows description always on touch
+  - .project-card - Shows metadata always on touch
+  - Links - Active state feedback instead of hover
+  - Buttons - Scale + opacity on tap
+
+  Custom cards example:
+
+  <div class="my-card" data-cursor="exploration">
+    <h3>Title</h3>
+    <p class="card-description hover-reveal">
+      This will be visible on touch devices
+    </p>
+  </div>
+
+  .my-card .card-description {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .my-card:hover .card-description {
+    opacity: 1;
+  }
+
+  /* On touch, hover-reveal makes it visible automatically */
+*/
+/* =========================================================================
+   7. TOOLTIPS
+   ========================================================================= */
+
+/*
+  Avoid hover-only tooltips on touch devices.
+
+  Bad:
+  <button title="This tooltip only works on hover">
+    Icon
+  </button>
+
+  Good:
+  <button>
+    Icon
+    <span class="tooltip-touch">Label</span>
+  </button>
+
+  .tooltip-touch is automatically styled for touch devices.
+*/
+
+/* =========================================================================
+   CHECKLIST FOR TOUCH-FRIENDLY COMPONENTS
+   ========================================================================= */
+
+/*
+  ✅ All interactive elements have :active states
+  ✅ No critical content hidden behind hover
+  ✅ Touch targets are minimum 44x44px
+  ✅ No hover-only tooltips
+  ✅ Form inputs have proper font-size (16px+)
+  ✅ No long-press requirements
+  ✅ No fake hover on first tap
+*/

@@ -1,0 +1,340 @@
+/* =========================================================================
+   RESPONSIVE TYPOGRAPHY & SPACING AUDIT
+   ========================================================================= 
+   
+   Fixes:
+   - Fluid typography with clamp()
+   - Prevent text overflow
+   - Clean mobile stacking
+   - No horizontal scrolling
+   - Maintain hierarchy
+*/
+
+/* =========================================================================
+   FLUID TYPOGRAPHY - Scale elegantly across devices
+   ========================================================================= */
+
+/* Override fixed h1 with fluid sizing */
+h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem) !important;
+    /* Mobile: 2.5rem (40px) → Desktop: 4.5rem (72px) */
+}
+
+h2 {
+    font-size: clamp(0.7rem, 2vw, 0.8rem) !important;
+    /* Slightly smaller on mobile */
+}
+
+h3 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem) !important;
+    /* Mobile: 1.25rem → Desktop: 1.5rem */
+}
+
+h4 {
+    font-size: clamp(1rem, 2.5vw, 1.25rem) !important;
+}
+
+/* Body text - readable on all devices */
+body {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+p {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+/* =========================================================================
+   CONTAINER & SPACING - Prevent overflow
+   ========================================================================= */
+
+/* Global overflow prevention */
+* {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Containers with safe padding */
+.page {
+    padding-left: clamp(1rem, 4vw, 2rem);
+    padding-right: clamp(1rem, 4vw, 2rem);
+}
+
+/* Main content max-width with padding */
+main {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================================================================
+   HERO SECTION - Responsive adjustments
+   ========================================================================= */
+
+/* Hero on mobile */
+@media (max-width: 767px) {
+    .home-page .hero {
+        min-height: 80vh;
+        height: auto;
+        padding: 4rem 0;
+    }
+
+    .home-page .hero-content {
+        transform: translate(0, 0);
+        /* Remove optical offset on mobile */
+    }
+
+    .home-page .hero h1 {
+        font-size: clamp(2.5rem, 12vw, 3.5rem) !important;
+        /* Larger on mobile for impact */
+    }
+
+    /* Simplify 3D on mobile */
+    body[data-mobile="true"] .home-page .hero h1.is-hovered {
+        transform: none !important;
+        text-shadow: none !important;
+        filter: none !important;
+    }
+}
+
+/* Hero intro text */
+.hero-intro {
+    padding: 0 1rem;
+}
+
+.hero-intro p {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    max-width: 60ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================================================
+   DECISION / CONTROL INTERFACE - Mobile stacking
+   ========================================================================= */
+
+/* Decision section */
+.decision-section {
+    padding: 2rem 1rem;
+}
+
+.decision-section h2 {
+    margin-bottom: 2rem;
+}
+
+/* Control interface - stack on mobile */
+.control-interface {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .control-interface {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .control-interface {
+        gap: 2rem;
+    }
+}
+
+/* Control toggles - prevent overflow */
+.control-toggle {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.control-toggle .control-prompt {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    word-break: break-word;
+}
+
+/* Decision panel - full width on mobile */
+.decision-panel {
+    max-width: 100%;
+    padding: clamp(1rem, 3vw, 2rem);
+    margin: 1rem 0;
+}
+
+@media (min-width: 768px) {
+    .decision-panel {
+        max-width: 90%;
+    }
+}
+
+/* =========================================================================
+   WORK PAGE - Project cards
+   ========================================================================= */
+
+/* Project grid - stack cleanly */
+.projects-grid,
+.project-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+@media (min-width: 768px) {
+
+    .projects-grid,
+    .project-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+
+    .projects-grid,
+    .project-list {
+        gap: 2.5rem;
+    }
+}
+
+/* Project titles */
+.project-card h3,
+.project-item h3 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    word-break: break-word;
+}
+
+/* Project descriptions */
+.project-card p,
+.project-item p {
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+/* =========================================================================
+   ABOUT PAGE - Text layout
+   ========================================================================= */
+
+.about-page {
+    padding: 2rem clamp(1rem, 4vw, 2rem);
+}
+
+.about-page h2 {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-bottom: 1.5rem;
+}
+
+.about-page p {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    max-width: 70ch;
+}
+
+/* =========================================================================
+   CONTACT PAGE
+   ========================================================================= */
+
+.contact-page {
+    padding: 2rem clamp(1rem, 4vw, 2rem);
+}
+
+.contact-page h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+/* =========================================================================
+   MOBILE-SPECIFIC ADJUSTMENTS
+   ========================================================================= */
+
+@media (max-width: 767px) {
+
+    /* Reduce spacing on mobile */
+    section {
+        padding: 2rem 1rem;
+    }
+
+    /* Tighter margins */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-bottom: 1rem !important;
+    }
+
+    p {
+        margin-bottom: 1rem !important;
+    }
+
+    /* Ensure buttons don't overflow */
+    button,
+    .button,
+    a.button {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* Images respect container */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* =========================================================================
+   TABLET ADJUSTMENTS
+   ========================================================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    /* Moderate spacing on tablet */
+    .page {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    section {
+        padding: 3rem 2rem;
+    }
+}
+
+/* =========================================================================
+   PREVENT COMMON OVERFLOW ISSUES
+   ========================================================================= */
+
+/* Long URLs or code */
+pre,
+code {
+    overflow-x: auto;
+    max-width: 100%;
+    word-break: break-all;
+}
+
+/* Tables */
+table {
+    max-width: 100%;
+    overflow-x: auto;
+    display: block;
+}
+
+/* Prevent letter spacing from causing overflow */
+* {
+    letter-spacing: min(var(--letter-spacing, 0), 0.08em);
+}
+
+/* =========================================================================
+   VIEWPORT SAFETY
+   ========================================================================= */
+
+/* Ensure nothing escapes viewport */
+.home-page,
+.work-page,
+.about-page,
+.contact-page,
+.experience-page {
+    max-width: 100vw;
+    overflow-x: hidden;
+}

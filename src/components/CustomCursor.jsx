@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useJourney } from "./JourneyContext";
+import { useDevice } from "./DeviceProvider";
 import "./CustomCursor.css";
 
 export default function CustomCursor() {
+    const { isTouchDevice } = useDevice();
+
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [isVisible, setIsVisible] = useState(false);
     const [isNearInteractive, setIsNearInteractive] = useState(false);
@@ -143,7 +146,9 @@ export default function CustomCursor() {
     // Calculate active telemetry segments (0-5) using smooth progress
     const activeTelemetrySegments = Math.floor((smoothProgress / 100) * 5);
 
-    if (!isVisible) return null;
+    // Disable cursor entirely on touch devices (mobile/tablet)
+    // No rendering, no event listeners, no cursor logic
+    if (isTouchDevice || !isVisible) return null;
 
     return (
         <>

@@ -469,3 +469,29 @@
         height: 16px;
     }
 }
+
+/* Tablet touch improvements */
+body[data-tablet="true"] .draggable-nav {
+    /* Larger touch targets */
+    padding: 14px;
+    gap: 10px;
+}
+
+body[data-tablet="true"] .system-core,
+body[data-tablet="true"] .control-zone {
+    /* Minimum touch target size (iOS recommendation) */
+    min-width: 44px;
+    min-height: 44px;
+}
+
+body[data-tablet="true"] .drag-grip {
+    /* Larger drag area for touch */
+    height: 40px;
+}
+
+/* Remove cursor-dependent hover on touch devices */
+body[data-touch="true"] .system-core:hover,
+body[data-touch="true"] .control-zone:hover {
+    /* Only apply transform, not color changes */
+    background: rgba(255, 255, 255, 0.05);
+}
