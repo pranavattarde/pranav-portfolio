@@ -1,31 +1,23 @@
-# Portfolio Design & Architecture Decisions
+# Pranav Attarde’s React Portfolio
 
-## Core Principles
-- Multi-page site (no endless scroll)
-- Projects > aesthetics
-- Aesthetics serve clarity
-- No animation without purpose
-- AI/ML work is primary focus
-- Contact & “Why me?” always visible
+A multi-page developer portfolio built with React, Vite, and Three.js. It includes dedicated work, about, and contact pages, plus an interactive 3D experience.
 
-## Pages
-- Home: positioning & identity
-- Work: deep project storytelling (most important)
-- About: narrative, not CV
-- Contact: conversion-focused
+## Local development
 
-## Tech Stack
-- React + Vite
-- React Router
-- CSS variables for theming
-- Motion added last, minimally
+~~~bash
+npm install
+npm run dev
+~~~
 
-## Design References
-Inspired by:
-- perryw.ca
-- pacolui.com
-- jasonyuan.design
-- zixianjia.com
-- minhpham.design
+Open the local URL printed by Vite. Use `npm run build` for a production build and `npm run preview` to inspect the output.
 
-Do not default to generic AI-modern visuals.
+## Source
+
+- [Portfolio pages](src/app/) contain the home, work, about, contact, and 3D experience screens.
+- [UI components](src/components/) contain shared navigation, theme, and page controls.
+- [Design constants and SEO helpers](lib/) contain shared configuration.
+- [Environment template](.env.example) lists optional frontend settings.
+
+## License
+
+[MIT](LICENSE)
